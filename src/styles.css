@@ -12,8 +12,8 @@ body {
 }
 
 .Weather {
-  max-width: 550px;
-  margin: 60px auto 20px;
+  max-width: 650px;
+  margin: 40px auto 20px;
   padding: 35px;
   background: white;
   border-radius: 20px;
@@ -29,7 +29,7 @@ h1 {
 
 h2 {
   color: #272142;
-  font-size: 26px;
+  font-size: 28px;
   margin-bottom: 8px;
 }
 
@@ -55,7 +55,6 @@ button {
   padding: 14px 22px;
   cursor: pointer;
   font-size: 16px;
-  transition: 150ms ease-in-out;
 }
 
 button:hover {
@@ -72,7 +71,7 @@ button:hover {
   font-size: 14px;
 }
 
-.WeatherResult img {
+.current-icon {
   width: 120px;
 }
 
@@ -110,6 +109,54 @@ li {
   text-transform: capitalize;
 }
 
+.WeatherForecast {
+  border-top: 1px solid #eee;
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.WeatherForecast h3 {
+  color: #272142;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.forecast-day {
+  background: #f7f5ff;
+  border-radius: 12px;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+.forecast-date {
+  font-size: 14px;
+  font-weight: bold;
+  color: #272142;
+}
+
+.forecast-day img {
+  width: 55px;
+  max-width: 100%;
+}
+
+.forecast-max {
+  font-weight: bold;
+  color: #272142;
+  font-size: 15px;
+}
+
+.forecast-min {
+  color: #999;
+  margin-left: 5px;
+  font-size: 14px;
+}
+
 footer {
   text-align: center;
   font-size: 13px;
@@ -138,5 +185,18 @@ footer a:hover {
 
   button {
     padding: 12px;
+  }
+
+  .forecast-grid {
+    gap: 4px;
+  }
+
+  .forecast-day {
+    padding: 10px 2px;
+  }
+
+  .forecast-max,
+  .forecast-min {
+    font-size: 12px;
   }
 }

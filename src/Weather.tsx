@@ -1,6 +1,9 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import WeatherForecast from "./WeatherForecast";
+
+const apiKey = "b7e8abaf42bf72f0e1ea902od4ebtd03";
 
 export default function Weather() {
   const [city, setCity] = useState("London");
@@ -10,20 +13,18 @@ export default function Weather() {
   const [loading, setLoading] = useState(false);
 
   function search(cityName: string) {
-    const apiKey = "b7e8abaf42bf72f0e1ea902od4ebtd03";
-    const apiUrl = `https://api.shecodes.io/weather/v1/current?query=${encodeURIComponent(cityName)}&key=${apiKey}&units=metric`;
+    let apiUrl = `https://api.shecodes.io/weather/v1/current?query=${encodeURIComponent(cityName)}&key=${apiKey}&units=metric`;
 
     setLoading(true);
     setError("");
 
-    axios
-      .get(apiUrl)
+    axios.get(apiUrl)
       .then((response) => {
         setWeather(response.data);
         setLoading(false);
       })
       .catch(() => {
-        setError("Unable to load weather. Check your city and API key.");
+        setError("Unable to find weather. Please try again.");
         setLoading(false);
       });
   }
@@ -34,7 +35,10 @@ export default function Weather() {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    search(city.trim());
+
+    if (city.trim()) {
+      search(city.trim());
+    }
   }
 
   function displayTemperature() {
@@ -67,7 +71,8 @@ export default function Weather() {
 
       {weather && (
         <div className="WeatherResult">
-         <h2>{weather.city}</h2>
+          <h2>{weather.city}</h2>
+
           <p>
             {new Date(weather.time * 1000).toLocaleString(
               "en-GB",
@@ -80,6 +85,7 @@ export default function Weather() {
           </p>
 
           <img
+            className="current-icon"
             src={weather.condition.icon_url}
             alt={weather.condition.description}
           />
@@ -106,6 +112,12 @@ export default function Weather() {
               Wind: {Math.round(weather.wind.speed)} km/h
             </li>
           </ul>
+
+          <WeatherForecast
+            city={weather.city}
+            apiKey={apiKey}
+            unit={unit}
+          />
         </div>
       )}
     </div>
